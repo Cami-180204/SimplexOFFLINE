@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Simplex OFFLINE + Gráfica (2D)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Simplex OFFLINE + Gráfica</h1>
+    <p>Autoparse + editor manual + sensibilidad estilo Excel. Gráfica cuando hay exactamente 2 variables.</p>
+
+    <section class="panel">
+      <h2>1) Enunciado</h2>
+      <textarea id="inputText" autofocus placeholder="Pega aquí el enunciado..."></textarea>
+      <div class="controls">
+        <button id="btnAutoParse">Autollenar desde texto</button>
+        <button id="btnLoadExample">Cargar ejemplo (Investment Advisors)</button>
+        <button id="btnClear">Limpiar</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>2) Editor del Modelo</h2>
+      <div class="editor-grid">
+        <div>
+          <label><b>Tipo de objetivo:</b></label>
+          <label><input type="radio" name="objType" value="max" checked> Maximizar</label>
+          <label><input type="radio" name="objType" value="min"> Minimizar</label>
+        </div>
+        <div>
+          <button id="btnAddVar">+ Variable</button>
+          <button id="btnRemoveVar">– Variable</button>
+        </div>
+      </div>
+
+      <h3>Variables</h3>
+      <div id="varsTable"></div>
+
+      <h3>Función objetivo</h3>
+      <div id="objRow"></div>
+
+      <h3>Restricciones</h3>
+      <div id="constraints"></div>
+      <div class="controls">
+        <button id="btnAddConstraint">+ Restricción</button>
+        <button id="btnClearConstraints">Limpiar restricciones</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>3) Resolver</h2>
+      <div class="controls">
+        <button id="btnSolve">Resolver con Simplex</button>
+      </div>
+      <div id="statusBox"></div>
+      <h3>Solución y análisis</h3>
+      <div id="finalAnalysis"></div>
+
+      <h3>Gráfica (2 variables)</h3>
+      <canvas id="plot2d" width="900" height="520"></canvas>
+      <div id="plotNote"></div>
+    </section>
+  </div>
+
+  <script src="src/app.js"></script>
+</body>
+</html>
